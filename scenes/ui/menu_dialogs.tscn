@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5nl4q8tckxe0"]
+
+[ext_resource type="Script" uid="uid://dmuaggr5j37nk" path="res://scripts/ui/menu_dialogs.gd" id="1_k5ciq"]
+
+[node name="MenuDialogs" type="Node" unique_id=583819585]
+process_mode = 3
+script = ExtResource("1_k5ciq")
+
+[node name="OptionsDialog" type="AcceptDialog" parent="." unique_id=357894448]
+title = "Options"
+size = Vector2i(300, 100)
+dialog_text = "Options menu coming soon..."
+
+[node name="ExitDialog" type="ConfirmationDialog" parent="." unique_id=340130893]
+title = "Exit Game"
+size = Vector2i(300, 100)
+ok_button_text = "YES"
+dialog_text = "Are you sure you want to exit? "
+cancel_button_text = "NO"

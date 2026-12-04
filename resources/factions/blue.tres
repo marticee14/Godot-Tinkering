@@ -1,7 +1,12 @@
 [gd_resource type="Resource" script_class="FactionData" format=3 uid="uid://bh8go0tk0kuhm"]
 
+[ext_resource type="SpriteFrames" uid="uid://bye58o2mwirnn" path="res://resources/animations/archer/archer_blue.tres" id="1_l7tim"]
 [ext_resource type="Script" uid="uid://dvjffr7tonnes" path="res://resources/factions/faction_data.gd" id="1_qsg5l"]
+[ext_resource type="SpriteFrames" uid="uid://duw1ik7cql53a" path="res://resources/animations/warrior/warrior_blue.tres" id="2_gjk2d"]
 
 [resource]
 script = ExtResource("1_qsg5l")
+faction_color = Color(0.2784314, 0.58431375, 0.654902, 1)
+warrior_frames = ExtResource("2_gjk2d")
+archer_frames = ExtResource("1_l7tim")
 metadata/_custom_type_script = "uid://dvjffr7tonnes"

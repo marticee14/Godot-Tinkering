@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://3lyq1eweit5o"]
+
+[ext_resource type="Script" uid="uid://b86ddyioa4lnj" path="res://scripts/ui/pause_menu.gd" id="1_0lmf7"]
+[ext_resource type="PackedScene" uid="uid://5nl4q8tckxe0" path="res://scenes/ui/menu_dialogs.tscn" id="2_f6eus"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=855107887]
+process_mode = 3
+layer = 10
+script = ExtResource("1_0lmf7")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=52398539]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10980392, 0.10980392, 0.10980392, 0.7058824)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=1275570349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer" unique_id=2016655879]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=37536025]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1028677230]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Resume"
+
+[node name="OptionsButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1564842010]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Options"
+
+[node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=756716290]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Quit to Main Menu"
+
+[node name="ExitButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=788116927]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+text = "Exit Game"
+
+[node name="MenuDialogs" parent="." unique_id=583819585 instance=ExtResource("2_f6eus")]
+
+[connection signal="pressed" from="Overlay/CenterContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Overlay/CenterContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Overlay/CenterContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Overlay/CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

@@ -1,4 +1,10 @@
-[gd_scene format=3 uid="uid://jyrlvnm4yq4q"]
+[gd_scene format=4 uid="uid://jyrlvnm4yq4q"]
+
+[ext_resource type="PackedScene" uid="uid://bv370srqk3mos" path="res://scenes/levels/level_01b.tscn" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dcpxg32scjwty" path="res://scenes/units/warrior.tscn" id="1_uwrxv"]
+[ext_resource type="Resource" uid="uid://bh8go0tk0kuhm" path="res://resources/factions/blue.tres" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://b3wcs03ikmddn" path="res://scripts/controllers/player_controller.gd" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://3lyq1eweit5o" path="res://scenes/ui/pause_menu.tscn" id="5_iywne"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 
@@ -6,35 +12,55 @@
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1630343280]
 anchor_mode = 0
-zoom = Vector2(2, 2)
+zoom = Vector2(0.5, 0.5)
+
+[node name="level_01b" parent="." unique_id=508135420 instance=ExtResource("1_lbhrr")]
+
+[node name="EvelatedGround1" parent="level_01b/Terrain" parent_id_path=PackedInt32Array(508135420, 723925116) index="4" unique_id=1634828802]
+tile_map_data = PackedByteArray("AAAMAAwAAgAIAAMAAAAMAAsAAgAIAAMAAAAMAAoAAgAIAAMAAAANAAwAAgAIAAMAAAAOAAwAAgAIAAMAAAAPAAwAAgAIAAMAAAAQAAwAAgAIAAMAAAARAAwAAgAIAAMAAAASAAwAAgAIAAMAAAATAAwAAgAIAAMAAAATAAsAAgAIAAMAAAATAAoAAgAIAAMAAAAMAAUAAgAIAAMAAAAMAAYAAgAIAAMAAAAMAAcAAgAIAAMAAAATAAUAAgAIAAMAAAATAAYAAgAIAAMAAAATAAcAAgAIAAMAAAASAAUAAgAIAAMAAAARAAUAAgAIAAMAAAAQAAUAAgAIAAMAAAAPAAUAAgAIAAMAAAAOAAUAAgAIAAMAAAANAAUAAgAIAAMAAAAPAAgACAAAAAAAAAAQAAgACAABAAAAAAAQAAkACAABAAEAAAAPAAkACAAAAAEAAAA=")
 
 [node name="Players" type="Node" parent="." unique_id=1802225498]
+
+[node name="Warrior" parent="Players" unique_id=1389525311 instance=ExtResource("1_uwrxv")]
+z_index = 10
+position = Vector2(527, 382)
+faction = ExtResource("2_yqjtg")
+attack_damage = 0
 
 [node name="World_Boundaries" type="Node" parent="." unique_id=1755301455]
 
 [node name="WorldBoundarySouth" type="StaticBody2D" parent="World_Boundaries" unique_id=421965961]
-position = Vector2(272, 324)
+position = Vector2(1024, 1152)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World_Boundaries/WorldBoundarySouth" unique_id=1316755314]
 shape = SubResource("WorldBoundaryShape2D_g4v7s")
 
 [node name="WorldBoundaryWest" type="StaticBody2D" parent="World_Boundaries" unique_id=216149953]
-position = Vector2(0, 151)
+position = Vector2(0, 576)
 rotation = 1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World_Boundaries/WorldBoundaryWest" unique_id=1742866610]
 shape = SubResource("WorldBoundaryShape2D_g4v7s")
 
 [node name="WorldBoundaryEast" type="StaticBody2D" parent="World_Boundaries" unique_id=935452553]
-position = Vector2(576, 158)
+position = Vector2(2048, 576)
 rotation = -1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World_Boundaries/WorldBoundaryEast" unique_id=639217398]
 shape = SubResource("WorldBoundaryShape2D_g4v7s")
 
 [node name="WorldBoundaryNorth" type="StaticBody2D" parent="World_Boundaries" unique_id=1612320635]
-position = Vector2(271, 0)
+position = Vector2(1024, 0)
 rotation = -3.1415925
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World_Boundaries/WorldBoundaryNorth" unique_id=1530916285]
 shape = SubResource("WorldBoundaryShape2D_g4v7s")
+
+[node name="PlayerController" type="Node" parent="." unique_id=2050946114 node_paths=PackedStringArray("unit")]
+script = ExtResource("4_lbhrr")
+unit = NodePath("../Players/Warrior")
+metadata/_custom_type_script = "uid://b3wcs03ikmddn"
+
+[node name="PauseMenu" parent="." unique_id=855107887 instance=ExtResource("5_iywne")]
+
+[editable path="level_01b"]

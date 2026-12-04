@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" uid="uid://de0d5onja0phk" path="res://scripts/units/unit.gd" id="1_o7ajc"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qgilm"]
+size = Vector2(33, 51)
+
 [node name="Unit" type="CharacterBody2D" unique_id=1389525311]
+motion_mode = 1
 script = ExtResource("1_o7ajc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=43786621]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2122595658]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_qgilm")

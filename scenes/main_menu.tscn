@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bn2m4cv5bckig"]
+
+[ext_resource type="Script" uid="uid://cq7pxx5y0blvd" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://drbsaqvl3kxrd" path="res://assets/brackeys/fonts/PixelOperator8-Bold.ttf" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://5nl4q8tckxe0" path="res://scenes/ui/menu_dialogs.tscn" id="3_bqqt6"]
+
+[node name="MainMenu" type="Control" unique_id=2119650188]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+
+[node name="Background" type="ColorRect" parent="." unique_id=163390765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.118810706, 0.3079742, 0.3048498, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=1087999669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=2095954910]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Title" type="RichTextLabel" parent="Background/CenterContainer/VBoxContainer" unique_id=16897870]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.2784314, 0.67058825, 0.6627451, 1)
+theme_override_fonts/normal_font = ExtResource("1_l6cm7")
+theme_override_font_sizes/normal_font_size = 32
+text = "Artificer Defense"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=237483252]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start"
+
+[node name="OptionsButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=683116108]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Options"
+
+[node name="ExitButton" type="Button" parent="Background/CenterContainer/VBoxContainer" unique_id=1850294789]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Exit"
+
+[node name="MenuDialogs" parent="." unique_id=583819585 instance=ExtResource("3_bqqt6")]
+
+[connection signal="pressed" from="Background/CenterContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Background/CenterContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Background/CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
