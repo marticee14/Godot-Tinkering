@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://bvx2grrgctdp1"]
+
+[ext_resource type="FontFile" uid="uid://bwe1ctay0ysbc" path="res://assets/brackeys/fonts/PixelOperator8.ttf" id="1_ieb8d"]
+
+[resource]
+default_base_scale = 1.0
+default_font = ExtResource("1_ieb8d")
+default_font_size = 24

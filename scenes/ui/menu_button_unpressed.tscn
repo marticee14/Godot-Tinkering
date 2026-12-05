@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://ck0fyrsou2bo8"]
+
+[ext_resource type="Texture2D" uid="uid://dkocmch6wvw8c" path="res://assets/tiny swords/UI Elements/UI Elements/Buttons/BigRedButton_Regular.png" id="1_65sc8"]
+[ext_resource type="FontFile" uid="uid://bwe1ctay0ysbc" path="res://assets/brackeys/fonts/PixelOperator8.ttf" id="2_x83m7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4v7s"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(19, 17, 45, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf5fn"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(128, 17, 64, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57qmd"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(256, 17, 45, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0u6y"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(19, 128, 45, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gngh"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcnqv"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(256, 128, 45, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7numd"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(19, 256, 45, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1u0y"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(128, 256, 64, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5s0fj"]
+atlas = ExtResource("1_65sc8")
+region = Rect2(256, 256, 45, 47)
+
+[node name="MenuButton" type="Button" unique_id=734245231]
+custom_minimum_size = Vector2(272, 112)
+offset_right = 8.0
+offset_bottom = 8.0
+flat = true
+
+[node name="Background" type="Control" parent="." unique_id=314028406]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="TextureRect" parent="Background" unique_id=859736399]
+layout_mode = 0
+offset_right = 45.0
+offset_bottom = 47.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_g4v7s")
+expand_mode = 1
+
+[node name="TopCenter" type="TextureRect" parent="Background" unique_id=415826976]
+layout_mode = 0
+offset_left = 45.0
+offset_right = 109.0
+offset_bottom = 47.0
+scale = Vector2(2.8799994, 1)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_yf5fn")
+expand_mode = 1
+
+[node name="TopRight" type="TextureRect" parent="Background" unique_id=468258921]
+layout_mode = 0
+offset_left = 227.0
+offset_right = 272.0
+offset_bottom = 47.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_57qmd")
+expand_mode = 1
+
+[node name="MiddleLeft" type="TextureRect" parent="Background" unique_id=873021635]
+layout_mode = 0
+offset_top = 47.0
+offset_right = 45.0
+offset_bottom = 111.0
+scale = Vector2(1, 0.28000122)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_d0u6y")
+expand_mode = 1
+
+[node name="MiddleCenter" type="TextureRect" parent="Background" unique_id=92139852]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 47.0
+offset_right = 109.0
+offset_bottom = 111.0
+scale = Vector2(2.8799994, 0.28000122)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_3gngh")
+expand_mode = 1
+
+[node name="MiddleRight" type="TextureRect" parent="Background" unique_id=1717916551]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 47.0
+offset_right = 272.0
+offset_bottom = 111.0
+scale = Vector2(1, 0.28000122)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_fcnqv")
+expand_mode = 1
+
+[node name="BottomLeft" type="TextureRect" parent="Background" unique_id=170780788]
+layout_mode = 0
+offset_top = 65.0
+offset_right = 45.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_7numd")
+expand_mode = 1
+
+[node name="BottomCenter" type="TextureRect" parent="Background" unique_id=839074581]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 65.0
+offset_right = 109.0
+offset_bottom = 112.0
+scale = Vector2(2.8799994, 1)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_p1u0y")
+expand_mode = 1
+
+[node name="BottomRight" type="TextureRect" parent="Background" unique_id=340771436]
+layout_mode = 0
+offset_left = 227.0
+offset_top = 65.0
+offset_right = 272.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_5s0fj")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Background" unique_id=300523614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 35.0
+offset_right = -43.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_x83m7")
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1

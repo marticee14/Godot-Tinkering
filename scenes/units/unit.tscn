@@ -2,15 +2,20 @@
 
 [ext_resource type="Script" uid="uid://de0d5onja0phk" path="res://scripts/units/unit.gd" id="1_o7ajc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qgilm"]
-size = Vector2(33, 51)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6amtd"]
+radius = 8.0
+height = 36.0
 
 [node name="Unit" type="CharacterBody2D" unique_id=1389525311]
+z_index = 10
+collision_layer = 2
+collision_mask = 15
 motion_mode = 1
 script = ExtResource("1_o7ajc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=43786621]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2122595658]
-position = Vector2(0, 7)
-shape = SubResource("RectangleShape2D_qgilm")
+position = Vector2(0, 32)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_6amtd")

@@ -2,9 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://by0ka7f47u6wy" path="res://scenes/units/unit.tscn" id="1_bdwhi"]
 [ext_resource type="Script" uid="uid://mh27ywjo8jdj" path="res://scripts/units/warrior.gd" id="2_fvbna"]
+[ext_resource type="SpriteFrames" uid="uid://duw1ik7cql53a" path="res://resources/animations/warrior/warrior_blue.tres" id="3_ydpn4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_74aj8"]
+radius = 9.0
+height = 42.0
 
 [node name="Warrior" unique_id=1389525311 instance=ExtResource("1_bdwhi")]
 script = ExtResource("2_fvbna")
 attack_damage = 20
-attack_range = 40.0
 
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=43786621]
+sprite_frames = ExtResource("3_ydpn4")
+animation = &"idle"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2122595658]
+shape = SubResource("CapsuleShape2D_74aj8")

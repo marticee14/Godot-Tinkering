@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://xxim3eeg0ugn"]
+
+[ext_resource type="Texture2D" uid="uid://07056ykjuxug" path="res://assets/tiny swords/Terrain/Resources/Gold/Gold Stones/Gold Stone 6_Highlight.png" id="1_6amtd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6amtd"]
+atlas = ExtResource("1_6amtd")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejqs2"]
+atlas = ExtResource("1_6amtd")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qt4oc"]
+atlas = ExtResource("1_6amtd")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikbg1"]
+atlas = ExtResource("1_6amtd")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7fac"]
+atlas = ExtResource("1_6amtd")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fghe5"]
+atlas = ExtResource("1_6amtd")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"depleted",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"highlight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_6amtd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejqs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qt4oc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikbg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7fac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fghe5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"mining",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d0u6y"]
+radius = 15.0
+height = 68.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3gngh"]
+radius = 64.0
+
+[node name="GoldStone6" type="StaticBody2D" unique_id=1575182931]
+z_index = 10
+collision_layer = 8
+collision_mask = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1020256467]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=223294996]
+position = Vector2(-2, 4)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_d0u6y")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1356657022]
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1062801007]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_3gngh")

@@ -30,28 +30,32 @@ theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="Overlay/CenterContainer/VBoxContainer" unique_id=37536025]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 72
 text = "Paused"
 horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1028677230]
 custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "Resume"
 
 [node name="OptionsButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=1564842010]
 custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "Options"
 
 [node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=756716290]
 custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "Quit to Main Menu"
 
 [node name="ExitButton" type="Button" parent="Overlay/CenterContainer/VBoxContainer" unique_id=788116927]
 custom_minimum_size = Vector2(240, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "Exit Game"
 
 [node name="MenuDialogs" parent="." unique_id=583819585 instance=ExtResource("2_f6eus")]

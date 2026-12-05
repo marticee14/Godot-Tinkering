@@ -1,28 +1,26 @@
-[gd_scene format=4 uid="uid://jyrlvnm4yq4q"]
+[gd_scene format=3 uid="uid://jyrlvnm4yq4q"]
 
 [ext_resource type="PackedScene" uid="uid://bv370srqk3mos" path="res://scenes/levels/level_01b.tscn" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://dcpxg32scjwty" path="res://scenes/units/warrior.tscn" id="1_uwrxv"]
 [ext_resource type="Resource" uid="uid://bh8go0tk0kuhm" path="res://resources/factions/blue.tres" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://b3wcs03ikmddn" path="res://scripts/controllers/player_controller.gd" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://3lyq1eweit5o" path="res://scenes/ui/pause_menu.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://xxim3eeg0ugn" path="res://scenes/resources/gold_stone_6.tscn" id="7_u5sy4"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 
 [node name="Game" type="Node2D" unique_id=180949152]
+y_sort_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1630343280]
-anchor_mode = 0
-zoom = Vector2(0.5, 0.5)
+position = Vector2(1024, 576)
 
 [node name="level_01b" parent="." unique_id=508135420 instance=ExtResource("1_lbhrr")]
 
-[node name="EvelatedGround1" parent="level_01b/Terrain" parent_id_path=PackedInt32Array(508135420, 723925116) index="4" unique_id=1634828802]
-tile_map_data = PackedByteArray("AAAMAAwAAgAIAAMAAAAMAAsAAgAIAAMAAAAMAAoAAgAIAAMAAAANAAwAAgAIAAMAAAAOAAwAAgAIAAMAAAAPAAwAAgAIAAMAAAAQAAwAAgAIAAMAAAARAAwAAgAIAAMAAAASAAwAAgAIAAMAAAATAAwAAgAIAAMAAAATAAsAAgAIAAMAAAATAAoAAgAIAAMAAAAMAAUAAgAIAAMAAAAMAAYAAgAIAAMAAAAMAAcAAgAIAAMAAAATAAUAAgAIAAMAAAATAAYAAgAIAAMAAAATAAcAAgAIAAMAAAASAAUAAgAIAAMAAAARAAUAAgAIAAMAAAAQAAUAAgAIAAMAAAAPAAUAAgAIAAMAAAAOAAUAAgAIAAMAAAANAAUAAgAIAAMAAAAPAAgACAAAAAAAAAAQAAgACAABAAAAAAAQAAkACAABAAEAAAAPAAkACAAAAAEAAAA=")
-
-[node name="Players" type="Node" parent="." unique_id=1802225498]
+[node name="Players" type="Node2D" parent="." unique_id=75821284]
+y_sort_enabled = true
 
 [node name="Warrior" parent="Players" unique_id=1389525311 instance=ExtResource("1_uwrxv")]
-z_index = 10
 position = Vector2(527, 382)
 faction = ExtResource("2_yqjtg")
 attack_damage = 0
@@ -63,4 +61,6 @@ metadata/_custom_type_script = "uid://b3wcs03ikmddn"
 
 [node name="PauseMenu" parent="." unique_id=855107887 instance=ExtResource("5_iywne")]
 
-[editable path="level_01b"]
+[node name="GoldStone6" parent="." unique_id=1575182931 instance=ExtResource("7_u5sy4")]
+position = Vector2(1023, 605)
+scale = Vector2(2, 2)
